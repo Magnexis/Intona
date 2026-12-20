@@ -7,6 +7,48 @@ struct Skin {
   static constexpr int width = 900, height = 536;
   unsigned int pixels[width * (height + 72)]{};
   bool ready = false;
+  int lastTick = -2;
+  // Cache both colors at subpixel precision. Each tick shares a single
+  // direction vector, so its endpoints cannot round to different angles.
+  struct TickPixel { unsigned index, base, lit; int tick; };
+  TickPixel marks[16000]{};
+  int markCount = 0;
+  void prepareMeter() {
+    constexpr double step = 4.71238898038469 / 100;
+    for (int y = -74; y <= 74; ++y)
+      for (int x = -74; x <= 74; ++x) {
+        int r2 = x*x + y*y;
+        if (r2 < 51*51 || r2 > 74*74) continue;
+        int j = int(std::round(std::atan2(double(x), double(-y)) / step));
+        if (std::abs(j) > 50) continue;
+        double a = step * j, dx = std::sin(a), dy = -std::cos(a);
+        double along = x*dx + y*dy;
+        double across = std::abs(x*dy - y*dx);
+        bool major = j % 5 == 0;
+        double alpha = std::clamp((major ? 1.32 : 1.08) - across, 0., 1.) *
+            std::clamp(along - 51.8, 0., 1.) *
+            std::clamp((major ? 74. : 71.) - along, 0., 1.);
+        if (alpha <= 0) continue;
+        unsigned index = (218+y)*width + 450+x, bg = pixels[index];
+        auto blend = [&](unsigned ink) {
+          auto channel = [&](int bit) {
+            return ((bg >> bit) & 255)*(1-alpha) + ((ink >> bit) & 255)*alpha;
+          };
+          return rgb(channel(16), channel(8), channel(0));
+        };
+        if (markCount < 16000)
+          marks[markCount++] = {index, blend(major ? 0x97abba : 0x657b89),
+                                blend(0xffae43), j + 50};
+      }
+  }
+  void setTick(int selected) {
+    if (selected == lastTick) return;
+    lastTick = selected;
+    for (int i=0;i<markCount;++i) {
+      const auto &m = marks[i];
+      pixels[m.index] = selected >= 0 && std::abs(m.tick-selected) <= 1 ? m.lit : m.base;
+    }
+  }
   static unsigned rgb(double r, double g, double b) {
     return (unsigned(std::clamp(r, 0., 255.)) << 16) |
            (unsigned(std::clamp(g, 0., 255.)) << 8) |
@@ -102,6 +144,8 @@ struct Skin {
     for (int x : {104, 252, 648, 797})
       rotary(x, 216, 49);
     rotary(450, 218, 78, true);
+    prepareMeter();
+    setTick(-1);
     for (int x : {714, 770, 825, 875})
       rotary(x, 60, 14);
     rotary(32, 60, 15);

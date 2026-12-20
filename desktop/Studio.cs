@@ -8,7 +8,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("Intona Studio")]
 [assembly: AssemblyCompany("Magnexis")]
-[assembly: AssemblyVersion("0.4.0.0")]
+[assembly: AssemblyVersion("0.4.1.0")]
 
 sealed class Studio : Form {
     const string Home = "https://intona.invalid/";

@@ -1,5 +1,11 @@
 # Intona measurements
 
+## 0.4.1 preset comparison
+
+The release ZIP includes Preset-comparison.wav. It cycles through all 14 presets in the order shown in the preset guide. Each take is the same short vocadito_1 phrase, trimmed and faded, with the same gain and a gap to make each slot two seconds. The graph screenshot and GIF show a pitch trace measured from vocadito_34. Both recordings share the vocadito attribution and license below.
+
+All 14 preset renders were distinct for each of two singers. Peak levels stayed below 0.67 on those inputs. These are listening examples, not a guarantee of suitability for every voice or key.
+
 ## 0.4.0
 
 Modern mode reduced median error from 2.13 to 1.88 cents across the 6,215 steady frames described below. The 90th percentile improved from 5.88 to 5.56 cents. The fraction within 15 cents dipped from 99.05% to 98.89%. The clips informed tuning and do not represent an independent evaluation. A synthetic test checks upward and downward 70-cent slips lasting 45 ms, sustained shifts and deliberate semitone steps.

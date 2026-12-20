@@ -105,9 +105,12 @@ struct Panel : Controls {
     text(115, 13, "M A G N E X I S", 12, 0xcdd9e3);
     text(466, 14, "I N T O N A", 18, 0x090b0f);
     text(466, 12, "I N T O N A", 18, 0xf0f7ff);
-    const char *presets[] = {"Default", "Natural", "Hard tune", "Triad"};
+    int selectedPreset = matchedPreset(p);
     button(PrevPreset, 202, 2, 24, "<");
-    text(276, 13, presets[preset], 12);
+    button(PresetMenu, 230, 2, 92, "");
+    text(271, 13, selectedPreset < 0 ? "Custom" : bank[selectedPreset].name, 11);
+    line(311, 11, 314, 14, muted);
+    line(314, 14, 317, 11, muted);
     button(NextPreset, 326, 2, 24, ">");
     button(Shuffle, 359, 2, 37, "Vary");
     text(636, 13, status, 12, amber);
@@ -289,13 +292,8 @@ struct Panel : Controls {
            delta = ((hold ? offset : p[Delta]) - .5) * 6;
     text(450, 286, hold ? "Release" : "Hold", 10, hold ? blue : muted);
     area(HoldMeter, 398, 174, 104, 122);
-    for (int j = 0; j <= 100; j++) {
-      double f = j / 100.;
-      polar(450, 218, f, 51, j % 5 ? 71 : 74,
-            midi && std::abs(f - .5 - std::clamp(delta / 2, -.5, .5)) < .022
-                ? amber
-                : 0x687b88);
-    }
+    skin.build();
+    skin.setTick(midi ? int(std::round(50 + 50 * std::clamp(delta, -1., 1.))) : -1);
     text(450, 125, "0", 11, muted);
     for (int j = 1; j <= 4; j++) {
       double a = j * .58905;

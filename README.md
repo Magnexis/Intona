@@ -4,7 +4,7 @@
 
 Tune a solo vocal in real time, then draw corrections only where the performance needs them. Intona runs as a Windows VST3 effect, a standalone Windows editor, or a local browser app. All three use the same C++ pitch engine.
 
-**[Download Intona 0.4.0](https://github.com/Magnexis/Intona/releases/tag/v0.4.0)** · [Setup](docs/Install.md) · [User guide](docs/Guide.md) · [Build from source](docs/Build.md) · [Test results](Vocal-tests.md)
+**[Download Intona 0.4.1](https://github.com/Magnexis/Intona/releases/tag/v0.4.1)** · [Setup](docs/Install.md) · [User guide](docs/Guide.md) · [Build from source](docs/Build.md) · [Test results](Vocal-tests.md)
 
 ![Studio in Auto Mode showing A4 and a 32-cent downward correction](docs/auto.png)
 
@@ -12,11 +12,28 @@ Tune a solo vocal in real time, then draw corrections only where the performance
 
 | Workflow | Download | Start here |
 | --- | --- | --- |
-| Edit a vocal without a DAW | [Studio · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.0/Intona-Studio-0.4.0-win-x64.zip) | Extract the folder and run `Intona.exe`. |
-| Tune a track in a DAW | [VST3 · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.0/Intona-VST3-0.4.0-win-x64.zip) | Copy the entire plug-in bundle, rescan and add a real-time track effect. |
-| Work with a BandLab stem | [Browser editor](https://github.com/Magnexis/Intona/releases/download/v0.4.0/Intona-Web-0.4.0.zip) | Open the HTML in Chrome or Edge, process the vocal, then import the WAV back into your project. |
+| Edit a vocal without a DAW | [Studio · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Studio-0.4.1-win-x64.zip) | Extract the folder and run `Intona.exe`. |
+| Tune a track in a DAW | [VST3 · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-VST3-0.4.1-win-x64.zip) | Copy the entire plug-in bundle, rescan and add a real-time track effect. |
+| Work with a BandLab stem | [Browser editor](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Web-0.4.1.zip) | Open the HTML in Chrome or Edge, process the vocal, then import the WAV back into your project. |
 
 No Intona account is required. Audio processing takes place on your device. Windows binaries are unsigned. Studio requires Microsoft Edge WebView2 Runtime.
+
+## Watch a phrase take shape
+
+![Intona Studio selecting Pop Lead, playing a vocal and drawing a C4 target](docs/walkthrough.gif)
+
+The seven-second clip shows **Pop Lead** in Studio, followed by a manual C4 target. The blue trace follows the singer and the amber line marks the edit.
+
+## Find a sound
+
+Click the preset name in the top strip. Try **Warm Verse** for a softer color, **Pop Lead** for faster correction, **Late Vibrato** for held notes or **Octave Stack** to layer a chorus. [Explore all 14 presets](docs/Presets.md) or [download the audio comparison](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Listening-Example.zip).
+
+<details>
+<summary>View the preset menu</summary>
+
+![The 14 factory presets in Studio](docs/presets.png)
+
+</details>
 
 ## Tune a phrase
 

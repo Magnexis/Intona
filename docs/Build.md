@@ -1,4 +1,4 @@
-# Building Intona 0.4.0
+# Building Intona 0.4.1
 
 Use Visual Studio 2022 C++ Build Tools, CMake 3.25+ and the MIT Steinberg SDK. The SDK license is included. Run in PowerShell.
 

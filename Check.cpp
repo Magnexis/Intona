@@ -12,6 +12,26 @@ void verify(bool ok, int line) {
 #define check(x) verify(x, __LINE__)
 int main() {
   static Engine engine;
+  Controls library;
+  auto patch = defaults();
+  patch[Root] = 3./11;
+  patch[Mix] = .8;
+  patch[Scale] = 2./6;
+  patch[Voice] = 1;
+  for (int i=0;i<presetCount;++i) {
+    library.apply(patch,nullptr,PresetFirst+i);
+    check(matchedPreset(patch)==i);
+    check(patch[Root]==3./11 && patch[Voice]==1 && patch[Mix]==.8 && patch[Scale]==2./6);
+    for (auto v:patch) check(v>=0 && v<=1);
+  }
+  library.apply(patch,nullptr,NextPreset);
+  check(matchedPreset(patch)==0);
+  library.apply(patch,nullptr,Undo);
+  check(matchedPreset(patch)==presetCount-1);
+  library.apply(patch,nullptr,Redo);
+  check(matchedPreset(patch)==0);
+  library.apply(patch,nullptr,PrevPreset);
+  check(matchedPreset(patch)==presetCount-1);
   // A brief shallow slip on a centered A4 should stay on A4. Sustained
   // motion and a clear deliberate semitone must still change targets.
   for (double direction : {-1., 1.}) {

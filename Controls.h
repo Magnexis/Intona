@@ -1,5 +1,5 @@
 #pragma once
-#include "Pitch.h"
+#include "Presets.h"
 namespace intona {
 inline void toggle(Values &p, int id) {
   if (id >= Notes && id < Detected) {
@@ -135,6 +135,17 @@ struct Controls {
   }
   void command(Values &p, Graph *g, int id) {
     status = "";
+    if (id == PrevPreset || id == NextPreset ||
+        (id >= PresetFirst && id < PresetFirst + presetCount)) {
+      int current = matchedPreset(p);
+      if (current >= 0) preset = current;
+      preset = id >= PresetFirst ? id - PresetFirst :
+          (preset + (id == PrevPreset ? presetCount - 1 : 1)) % presetCount;
+      auto v = presetSettings(preset);
+      for (int j = Speed; j <= Onset; ++j)
+        if (presetControl(j)) p[j] = v[j];
+      return;
+    }
     if (id >= Keyboard && id < Keyboard + 48) {
       if (locked) {
         status = "Keyboard locked";
@@ -204,30 +215,6 @@ struct Controls {
       frozen = p[Detected];
       offset = p[Delta];
       break;
-    case PrevPreset:
-    case NextPreset: {
-      preset = (preset + (id == PrevPreset ? 3 : 1)) % 4;
-      auto base = defaults();
-      for (int j = Speed; j <= Formant; j++)
-        p[j] = base[j];
-      for (int j = Tracking; j <= Onset; j++)
-        p[j] = base[j];
-      if (preset == 1) {
-        p[Speed] = .1;
-        p[Flex] = .35;
-        p[Human] = .25;
-        p[Amount] = .85;
-      }
-      if (preset == 2) {
-        p[Speed] = 0;
-        p[Classic] = 1;
-      }
-      if (preset == 3) {
-        p[Harmony] = 1;
-        p[Level] = .5;
-      }
-      break;
-    }
     case MidiLearn:
       if (g) {
         if (!g->learning) {

@@ -48,8 +48,17 @@ const face=document.createElement('canvas');face.width=900;face.height=608;
 const faceCtx=face.getContext('2d'),pixels=faceCtx.createImageData(900,608),rgb=new Uint32Array(e.memory.buffer,e.plate(),900*608);
 for(let i=0;i<rgb.length;i++){let v=rgb[i];pixels.data[i*4]=v>>16;pixels.data[i*4+1]=(v>>8)&255;pixels.data[i*4+2]=v&255;pixels.data[i*4+3]=255}
 faceCtx.putImageData(pixels,0,0);
+let lastTick=-1;
 function paint(){
 let count=e.draw(-1,-1);
+if(lastTick!==e.meterTick()){
+ lastTick=e.meterTick();
+ for(let y=144;y<=292;y++)for(let x=376;x<=524;x++){
+  const i=y*900+x,v=rgb[i];
+  pixels.data[i*4]=v>>16;pixels.data[i*4+1]=(v>>8)&255;pixels.data[i*4+2]=v&255;
+ }
+ faceCtx.putImageData(pixels,0,0,376,144,149,149);
+}
 ctx.textAlign='center';ctx.textBaseline='middle';
 for(let i=0;i<count*16;i+=16){
 const k=words[i],x=words[i+1],y=words[i+2],a=words[i+3],b=words[i+4];
@@ -67,15 +76,27 @@ try{localStorage.setItem('intona.v1',JSON.stringify(Array.from(params())))}catch
 }
 function hit(ev){let r=cv.getBoundingClientRect();e.draw((ev.clientX-r.left)*900/r.width,(ev.clientY-r.top)*536/r.height);return e.hit()}
 cv.onpointerdown=ev=>{
-cv.focus();menu.hidden=true;let id=hit(ev);if(id<0)return;
+ev.preventDefault();cv.focus();menu.hidden=true;let id=hit(ev);if(id<0)return;
+if(id===599){
+ const names=Array.from({length:e.bankSize()},(_,i)=>{
+  let pos=e.presetName(i),name='',bytes=new Uint8Array(e.memory.buffer);
+  while(bytes[pos])name+=String.fromCharCode(bytes[pos++]);return name});
+ menu.replaceChildren(...names.map(t=>new Option(t,t)));
+ menu.setAttribute('aria-label','Vocal preset');menu.selectedIndex=e.currentPreset();
+ menu.style.left=(230/900*cv.clientWidth)+'px';menu.style.top=(24/900*cv.clientWidth)+'px';
+ menu.size=names.length;menu.hidden=false;menu.focus();
+ menu.onchange=()=>{if(menu.selectedIndex>=0)e.command(600+menu.selectedIndex,0,0,0);menu.hidden=true;changed()};
+ return
+}
 if(id>=300||e.paramKind(id)===1){if(id===315){cv.setPointerCapture(ev.pointerId);drag={graph:true}}command(id,ev);return}
 focus=id;
 if(id<3){
-menu.replaceChildren(...options[id].map(t=>new Option(t,t)));
+menu.size=1;menu.setAttribute("aria-label","Choose setting");menu.replaceChildren(...options[id].map(t=>new Option(t,t)));
 menu.selectedIndex=Math.round(p[id]*max[id]);menu.style.left=ev.offsetX+'px';menu.style.top=ev.offsetY+'px';menu.hidden=false;menu.focus();
 menu.onchange=()=>{e.remember();p[id]=menu.selectedIndex/max[id];menu.hidden=true;changed()};
 }
 else{e.remember();cv.setPointerCapture(ev.pointerId);drag={id,start:ev.clientY,v:p[id]}}};
+menu.onkeydown=ev=>{if(ev.key==="Escape"){menu.hidden=true;cv.focus()}};
 menu.onblur=()=>menu.hidden=true;
 cv.onlostpointercapture=()=>{if(drag?.graph)graphChanged();drag=null};
 const clamp=v=>Math.min(1,Math.max(0,v));

@@ -162,6 +162,13 @@ int wmain(int argc, wchar_t **argv) {
   auto press = [&](int x, int y) {
     SendMessage(child, WM_LBUTTONDOWN, 0, MAKELPARAM(x, y));
   };
+  // Wrap backward from Default to Neon Pulse and forward again.
+  press(214, 12);
+  CHECK(ui->getParamNormalized(intona::Classic) == 1 &&
+        ui->getParamNormalized(intona::Depth) > .23)
+  press(338, 12);
+  CHECK(ui->getParamNormalized(intona::Classic) == 0 &&
+        ui->getParamNormalized(intona::Depth) == 0)
   press(415, 48);
   CHECK(transport.last == ITransportControl::PlaybackStart)
   press(485, 48);

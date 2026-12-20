@@ -32,6 +32,9 @@ API int draw(int x, int y) {
   panel.draw(values, x, y);
   return panel.size;
 }
+API int bankSize() { return presetCount; }
+API int currentPreset() { return matchedPreset(values); }
+API const char *presetName(int i) { return i >= 0 && i < presetCount ? bank[i].name : ""; }
 API int hit() { return panel.hit; }
 API Op *ops() { return panel.ops; }
 API void flip(int id) {
@@ -64,6 +67,7 @@ API int paramKind(int id) {
 }
 API void midiNote(int n, int on) { dsp.note(n, on, &graph); }
 API int learning() { return graph.learning; }
+API int meterTick() { return panel.skin.lastTick; }
 API unsigned *plate() {
   panel.skin.build();
   return panel.skin.pixels;

@@ -1,18 +1,18 @@
-# Intona 0.4.0 installation and first session
+# Intona 0.4.1 installation and first session
 
-Download the package for your workflow from [GitHub Releases](https://github.com/Magnexis/Intona/releases/tag/v0.4.0). The GitHub source archives contain code. Choose a named ZIP below for ready-to-run software. Extract all files before starting. These are unsigned Windows builds. To check a file, run `Get-FileHash .\Intona-Studio-0.4.0-win-x64.zip -Algorithm SHA256` and compare it with SHA256SUMS.txt.
+Download the package for your workflow from [GitHub Releases](https://github.com/Magnexis/Intona/releases/tag/v0.4.1). The GitHub source archives contain code. Choose a named ZIP below for ready-to-run software. Extract all files before starting. These are unsigned Windows builds. To check a file, run `Get-FileHash .\Intona-Studio-0.4.1-win-x64.zip -Algorithm SHA256` and compare it with SHA256SUMS.txt.
 
 ## Windows desktop
 
-1. Extract **Intona-Studio-0.4.0-win-x64.zip** to a writable folder. Keep the DLLs, license and notice alongside **Intona.exe**.
+1. Extract **Intona-Studio-0.4.1-win-x64.zip** to a writable folder. Keep the DLLs, license and notice alongside **Intona.exe**.
 2. Run **Intona.exe**. Studio needs Windows x64, .NET Framework 4.8 and [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). No DAW or local server is needed.
-3. Choose **Open vocal**, select an isolated WAV and wait for analysis. Click **Play**. Choose the key and scale and adjust Retune Speed. Use **Graph Mode** for individual phrases.
+3. Choose **Open vocal**, select an isolated WAV and wait for analysis. Click **Play**. Choose the key and scale. Click the preset name in the top toolbar and try Pop Lead or Natural. Adjust Retune Speed. Use **Graph Mode** for individual phrases.
 4. Choose **Export WAV** and select a new filename. Use **Save graph** to retain the settings and manual edits. The JSON contains no audio. Open the original audio before loading it again.
 5. To update, close Studio and extract the new folder. To remove Studio, close it and remove its extracted folder. WebView2 retains local settings under `%LOCALAPPDATA%\Magnexis\Intona`. Keep your exported WAV and graph files separately.
 
 ## Windows VST3
 
-1. Save your DAW session and exit the DAW. Extract **Intona-VST3-0.4.0-win-x64.zip**.
+1. Save your DAW session and exit the DAW. Extract **Intona-VST3-0.4.1-win-x64.zip**.
 2. Copy **Intona.vst3** as a complete folder to `C:\Program Files\Common Files\VST3\` or use `%LOCALAPPDATA%\Programs\Common\VST3\` for a per-user install. Preserve the Contents folder. Keep one installation and back up the previous version before replacing it.
 3. Start your 64-bit host and rescan plug-ins. If the effect is missing, verify the scan folder and the Microsoft Visual C++ x64 runtime. Use the graphical plug-in editor.
 4. Insert **Magnexis → Intona** on a dry vocal. Existing sessions can recall older values. For the new 12 ms default, select Default with Intona's preset arrows or set Retune Speed manually.
@@ -32,7 +32,7 @@ Hosts supporting VST3 ITransportControl expose Play and Pause where permitted. W
 
 ## Browser and BandLab
 
-Extract **Intona-Web-0.4.0.zip** and open **Intona-Studio.html** in Chrome or Edge. Use the desktop workflow above. If preview is unavailable on a file URL, run `python -m http.server 8765 --bind 127.0.0.1` from the extracted web folder and open http://127.0.0.1:8765/Intona-Studio.html. Stop the server with Ctrl+C.
+Extract **Intona-Web-0.4.1.zip** and open **Intona-Studio.html** in Chrome or Edge. Use the desktop workflow above. If preview is unavailable on a file URL, run `python -m http.server 8765 --bind 127.0.0.1` from the extracted web folder and open http://127.0.0.1:8765/Intona-Studio.html. Stop the server with Ctrl+C.
 
 For BandLab, export the isolated vocal from the project origin, process it in Intona and import the new WAV at the same origin. Mute the original to avoid doubling. This is a stem workflow. Intona does not load inside BandLab.
 

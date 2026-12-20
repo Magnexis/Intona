@@ -105,6 +105,20 @@ class Editor final : public CPluginView {
     sync();
   }
   void click(int id, int y, int x = 0) {
+    if (id == PresetMenu) {
+      HMENU menu = CreatePopupMenu();
+      if (!menu) return;
+      int current = matchedPreset(p);
+      for (int i = 0; i < presetCount; ++i)
+        AppendMenuA(menu, i == current ? MF_CHECKED : MF_STRING,
+                    PresetFirst + i, bank[i].name);
+      POINT anchor{230, 24};
+      ClientToScreen(hwnd, &anchor);
+      int picked = TrackPopupMenu(menu, TPM_RETURNCMD, anchor.x, anchor.y, 0, hwnd, nullptr);
+      DestroyMenu(menu);
+      if (!picked) return;
+      id = picked;
+    }
     if (id == Panel::PlaySong || id == Panel::PauseSong) {
       requestTransport(id == Panel::PlaySong);
       return;
