@@ -4,7 +4,7 @@
 
 Tune a solo vocal in real time, then draw corrections only where the performance needs them. Intona runs as a Windows VST3 effect, a standalone Windows editor, or a local browser app. All three use the same C++ pitch engine.
 
-**[Download Intona 0.4.1](https://github.com/Magnexis/Intona/releases/tag/v0.4.1)** · [Setup](docs/Install.md) · [User guide](docs/Guide.md) · [Build from source](docs/Build.md) · [Test results](Vocal-tests.md)
+**[Download Intona 0.4.1](https://github.com/Magnexis/Intona/releases/tag/v0.4.1)** · [Setup](docs/Install.md) · [User guide](docs/Guide.md) · [Build from source](docs/Build.md) · [Test results](Vocal-tests.md) · [Release notes](CHANGELOG.md) · [Citation](#cite-intona)
 
 ![Studio in Auto Mode showing A4 and a 32-cent downward correction](docs/auto.png)
 
@@ -17,6 +17,14 @@ Tune a solo vocal in real time, then draw corrections only where the performance
 | Work with a BandLab stem | [Browser editor](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Web-0.4.1.zip) | Open the HTML in Chrome or Edge, process the vocal, then import the WAV back into your project. |
 
 No Intona account is required. Audio processing takes place on your device. Windows binaries are unsigned. Studio requires Microsoft Edge WebView2 Runtime.
+
+### First session in your editor
+
+**Windows Studio.** Extract the entire Studio archive and keep the DLLs beside `Intona.exe`. Choose **Open vocal** and wait for the pitch analysis to finish. Use **Play** to audition changes, **Save graph** to keep editable settings, and **Export WAV** to render a new take.
+
+**Audacity 4.** Open the track’s **Effects** panel and choose **Add effect → VST3 → Magnexis → Intona**. The real-time insert lets you pause and resume the project from the Intona toolbar. The separate Effect menu opens a dialog with a shorter Preview workflow. If Intona is missing, check the [plug-in scan paths](docs/Install.md#windows-vst3).
+
+**BandLab.** Export the solo vocal from the project start, including any silence before the first word. Open it in Studio or the browser, make your edits and import the new WAV at the same start time. Mute the original to avoid doubling. BandLab users work with exported stems.
 
 ## Watch a phrase take shape
 
@@ -35,6 +43,19 @@ Click the preset name in the top strip. Try **Warm Verse** for a softer color, *
 
 </details>
 
+### Listen before choosing
+
+The [listening ZIP](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Listening-Example.zip) contains two comparisons. Open `Preset-comparison.wav` to hear the same phrase through all 14 presets in 28 seconds. Each excerpt starts two seconds after the previous one. For a dry reference, `Vocal-comparison.wav` plays the original, default and hard-tuned versions from the earlier 0.3.1 tests.
+
+| Cue | Preset | Listen for |
+| --- | --- | --- |
+| 0 s | Default | The center of each sustained vowel |
+| 8 s | Pop Lead | How quickly the melody settles after a note change |
+| 14 s | Soft Ballad | More of the singer’s original movement |
+| 16 s | Late Vibrato | Modulation that enters after the note begins |
+| 18 s | Low Double | A quieter second voice one octave down |
+| 24 s | Octave Stack | Upper and lower voices around the lead |
+
 ## Tune a phrase
 
 1. **Start with the voice alone.** Choose a dry vocal before reverb or doubling. Set the song key and scale, or use Chromatic if you are still working out the melody.
@@ -43,6 +64,40 @@ Click the preset name in the top strip. Try **Warm Verse** for a softer color, *
 4. **Edit exceptions.** Switch to Graph Mode and draw an amber target over the blue input trace. Unmarked sections keep automatic tuning. Save the graph separately from the audio in Studio and the browser.
 
 ![Graph Mode with a manually drawn pitch target](docs/graph.png)
+
+### Read the meter
+
+In the Auto Mode screenshot above, the singer is close to **A4**. The amber **−32 ct** means that Intona is shifting the vocal down by about a third of a semitone. Both labels can still read A4 because the singer and the corrected lead are nearest to the same note. **OUT** estimates the lead pitch from the applied shift. **Hold** freezes the display while the audio continues.
+
+### Fix one drifting note
+
+Suppose a phrase slides up to C4, holds briefly and falls flat just before the next word. If the slide sounds right, keep it. Play through the phrase once in the VST3 or open the vocal in Studio. Then follow these steps.
+
+1. Open **Graph Mode** and find the blue trace. Use **Octave −** or **Octave +** if the pitch falls outside the visible rows.
+2. Zoom in until you can distinguish the approach, the held vowel and the release. Turn on **Snap** and draw along C4 only where the vowel dips.
+3. Play from just before the slide. If the correction catches the next syllable, erase the end of the amber line. Erasing restores automatic correction for that section.
+4. Switch to **Auto Mode** to compare the same phrase without your drawn target. Return to Graph Mode before rendering if you want to keep the edit in the audio.
+
+### Choose the right control
+
+| What you hear | What to try | Why it helps |
+| --- | --- | --- |
+| The lead snaps to the wrong note | Check **Key** and **Scale**, then remove an unwanted target or draw the intended pitch | A melody can fit more than one key. Auto Key is a starting point. |
+| A held note sounds too flat | Raise **Humanize** in Modern mode | Correction relaxes as the note continues. |
+| Small bends disappear | Increase **Flex** or slow **Retune Speed** | The singer has more room to move near the target. |
+| Breath or background noise triggers notes | Lower **Tracking** and isolate the voice | The detector requires a clearer repeating waveform. |
+| Harmony sounds right on one chord and wrong on the next | Reduce **Harmony** level or mute an interval | The extra voices follow fixed intervals. |
+| An octave layer sounds too bright | Try **Low Double** or reduce the formant shift | This changes the vocal color or the placement of the supporting voice. |
+
+## Save and reopen a session
+
+| Format | What it keeps | How to resume |
+| --- | --- | --- |
+| DAW project with the VST3 | Plug-in settings, graph mode, targets and captured trace | Reopen the project with Intona installed. Edits stay at their project times if a clip moves. |
+| Studio or browser graph JSON | Settings, mode and pitch targets | Open the same source vocal first, then **Load graph**. The JSON contains no audio. |
+| Exported WAV | The sound of the rendered take | Import it into a track. Keep the original and graph if you plan to revise the tuning. |
+
+Studio and the browser accept mono or stereo audio up to 10 minutes and 200 MB. They export 16-bit PCM WAV at the audio context sample rate. Stereo detection uses the left channel. For consistent timing, keep the start of the take unchanged between edits.
 
 ## What to expect
 
@@ -59,10 +114,50 @@ Add two fixed-interval voices, learn a scale from MIDI notes or direct the lead 
 
 </details>
 
+### How we checked the sound
+
+On 6,215 steady frames from 40 solo vocal recordings, median absolute distance to the nearest annotated semitone fell from **2.13 to 1.88 cents** with the updated Modern response. The share of frames within 15 cents fell slightly, from 99.05% to 98.89%. These clips informed development. The measurement excludes transitions and cannot tell whether a singer intended a slide or a different melody.
+
+The [test notes](Vocal-tests.md) cover speech levels, dropout checks, host behavior and recording credits. Keep in mind that sample-peak protection cannot repair clipping already recorded at the microphone.
+
+## Release notes
+
+| Version | Highlights |
+| --- | --- |
+| [0.4.1](https://github.com/Magnexis/Intona/releases/tag/v0.4.1) | Fourteen selectable presets, smoother meter ticks and a timed listening comparison |
+| [0.4.0](https://github.com/Magnexis/Intona/releases/tag/v0.4.0) | Standalone Windows Studio, VST3 playback controls and sustained-note correction |
+
+Read the [changelog](CHANGELOG.md) for upgrade guidance and the differences between versions. To verify a download, compare its SHA-256 hash with the entry in `SHA256SUMS.txt` from the same release.
+
 ## Development
 
 The shared signal path lives in [Pitch.h](Pitch.h). [Panel.h](Panel.h) draws both editors. [Plugin.cpp](Plugin.cpp) hosts the VST3 processor and controller, [Web.cpp](Web.cpp) exposes the WebAssembly engine, and [Studio.cs](desktop/Studio.cs) embeds the offline editor on Windows.
 
 See the [build and test instructions](docs/Build.md). When [reporting a bug](https://github.com/Magnexis/Intona/issues), include the version, host, sample rate, buffer size and steps to reproduce it. Keep private recordings out of public issues.
+
+## Cite Intona
+
+For a paper, project report or reproducible audio comparison, cite the version you used. The repository includes a machine-readable [CITATION.cff](CITATION.cff).
+
+> Magnexis. (2026). *Intona* (Version 0.4.1) [Computer software]. [GitHub](https://github.com/Magnexis/Intona/releases/tag/v0.4.1).
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@misc{magnexis_intona_041,
+  author       = {{Magnexis}},
+  title        = {Intona},
+  year         = {2026},
+  howpublished = {Computer software, version 0.4.1},
+  url          = {https://github.com/Magnexis/Intona/releases/tag/v0.4.1}
+}
+```
+
+</details>
+
+If you use the example vocals, credit the [vocadito dataset](https://zenodo.org/records/5578807) separately. The [audio credits](Vocal-tests.md) list the creators, license and edits made to the excerpts.
+
+---
 
 **Magnexis** · Independent audio software. Third-party terms are included with the [VST3 SDK notice](Steinberg-LICENSE.txt) and the Windows Studio package. The [listening example](Vocal-tests.md) is credited separately.

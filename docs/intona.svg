@@ -1,19 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" role="img" aria-labelledby="title">
-<title id="title">Intona by Magnexis · Vocal pitch correction</title>
-<rect width="1200" height="236" rx="16" fill="#101b27"/>
-<g stroke-linecap="round" stroke-width="10">
-<path stroke="#56dcde" d="M65 111v14m15-27v40m15-53v66"/>
-<path stroke="#fff" d="M110 72v92"/>
-<path stroke="#64afff" d="M125 91v54m15-44v34m15-24v14"/>
-<circle fill="#ffbb61" cx="110" cy="52" r="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">Intona by Magnexis</title>
+<desc id="desc">A folded pitch curve and amber note beside the Intona wordmark.</desc>
+<defs>
+<linearGradient id="rise" x1="0" y1="1" x2=".65" y2="0">
+  <stop stop-color="#1287ff"/><stop offset=".5" stop-color="#25e5d4"/><stop offset="1" stop-color="#b1fff4"/>
+</linearGradient>
+<linearGradient id="fold" x1="0" y1="0" x2=".45" y2="1">
+  <stop stop-color="#0050b5"/><stop offset=".53" stop-color="#368aff"/><stop offset="1" stop-color="#2933a3"/>
+</linearGradient>
+<linearGradient id="lift" x1=".2" y1="1" x2="1" y2="0">
+  <stop stop-color="#2c70ff"/><stop offset=".56" stop-color="#5bcfff"/><stop offset="1" stop-color="#b6fcff"/>
+</linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2=".5" y2="1">
+  <stop stop-color="#ffe8ac"/><stop offset="1" stop-color="#ff9d38"/>
+</linearGradient>
+<radialGradient id="night" r=".77" cy=".4"><stop stop-color="#162947"/><stop offset=".55" stop-color="#0a162b"/><stop offset="1" stop-color="#060c18"/></radialGradient>
+<linearGradient id="sea"><stop stop-color="#1ae1d2"/><stop offset=".57" stop-color="#2bbfee" stop-opacity="0"/></linearGradient>
+<linearGradient id="sky"><stop stop-color="#528cff"/><stop offset=".65" stop-color="#5877ff" stop-opacity="0"/></linearGradient>
+<g id="wave" fill="none" stroke-width="1.2">
+<path d="M-20 40 C85 -44 126 299 256 161 S413 164 493 164"/>
+<path d="M-20 47 C85 -32 126 293 256 162.2 S413 165 493 164"/>
+<path d="M-20 54 C85 -20 126 287 256 163.4 S413 166 493 164"/>
+<path d="M-20 61 C85 -8 126 281 256 164.6 S413 167 493 164"/>
+<path d="M-20 68 C85 4 126 275 256 165.8 S413 168 493 164"/>
+<path d="M-20 75 C85 16 126 269 256 167 S413 169 493 164"/>
+<path d="M-20 82 C85 28 126 263 256 168.2 S413 170 493 164"/>
+<path d="M-20 89 C85 40 126 257 256 169.4 S413 171 493 164"/>
+<path d="M-20 96 C85 52 126 251 256 170.6 S413 172 493 164"/>
+<path d="M-20 103 C85 64 126 245 256 171.8 S413 173 493 164"/>
+<path d="M-20 110 C85 76 126 239 256 173 S413 174 493 164"/>
+<path d="M-20 117 C85 88 126 233 256 174.2 S413 175 493 164"/>
+<path d="M-20 124 C85 100 126 227 256 175.4 S413 176 493 164"/>
+<path d="M-20 131 C85 112 126 221 256 176.6 S413 177 493 164"/>
+<path d="M-20 138 C85 124 126 215 256 177.8 S413 178 493 164"/>
+<path d="M-20 145 C85 136 126 209 256 179 S413 179 493 164"/>
+<path d="M-20 152 C85 148 126 203 256 180.2 S413 180 493 164"/>
+<path d="M-20 159 C85 160 126 197 256 181.4 S413 181 493 164"/>
+<path d="M-20 166 C85 172 126 191 256 182.6 S413 182 493 164"/>
+<path d="M-20 173 C85 184 126 185 256 183.8 S413 183 493 164"/>
+<path d="M-20 180 C85 196 126 179 256 185 S413 184 493 164"/>
+<path d="M-20 187 C85 208 126 173 256 186.2 S413 185 493 164"/>
+<path d="M-20 194 C85 220 126 167 256 187.4 S413 186 493 164"/>
+<path d="M-20 201 C85 232 126 161 256 188.6 S413 187 493 164"/>
+<path d="M-20 208 C85 244 126 155 256 189.8 S413 188 493 164"/>
 </g>
-<g font-family="Segoe UI,Arial,sans-serif">
-<text x="208" y="67" fill="#82d6ed" font-size="17" letter-spacing="6">MAGNEXIS</text>
-<text x="202" y="145" fill="#f6fbff" font-size="81" font-weight="600" letter-spacing="10">INTONA</text>
-<text x="208" y="187" fill="#bdcdda" font-size="23">Vocal pitch correction</text>
+</defs>
+<rect width="1200" height="320" rx="22" fill="url(#night)"/>
+<use xlink:href="#wave" stroke="url(#sea)" opacity=".56" transform="scale(.82 1)"/>
+<use xlink:href="#wave" transform="translate(1200 320) scale(-.75 -1)" stroke="url(#sky)" opacity=".79"/>
+<g transform="translate(229 55)"><path fill="url(#fold)" d="M74 56C88 30 114 35 117 60L127 131Q129 148 141 138L132 154C119 178 92 173 89 148L80 78Q78 60 66 71Z"/>
+<path fill="url(#rise)" d="M8 153C42 143 51 72 78 48C87 40 101 36 111 46C94 43 88 69 77 96C62 134 45 163 8 153Z"/>
+<path fill="url(#lift)" d="M94 162C115 169 121 132 137 105C153 77 170 67 194 73C164 85 159 123 136 155C125 171 105 174 94 162Z"/>
+<circle cx="152" cy="43" r="15" fill="url(#sun)"/></g>
+<g transform="translate(458 118)" fill="none" stroke="#f5faff" stroke-width="14">
+  <path d="M0 0V84 M37 84V7H41L100 77H104V0 M130 7H210 M170 9V84"/>
+  <rect x="232" y="6" width="75" height="72" rx="32"/>
+  <path d="M342 84V7H346L405 77H409V0 M440 81L478 6H482L520 81"/>
+  <path d="M456 61H504" stroke-width="11"/>
 </g>
-<g fill="none" stroke-linecap="round">
-<path stroke="#26394c" d="M650 51h502M650 95h502M650 139h502M650 183h502"/>
-<path stroke="#65b8ff" stroke-width="4" d="M650 175q17-52 39-33t32 0t31 0t29-1c27 8 28-77 57-50s35-14 57 1s31-11 49-3s23-43 49-35s32-18 55 0s24-4 43-1s40 10 61-19"/>
-<path stroke="#ffbb61" stroke-width="6" d="M678 139h104M824 95h115M988 51h133"/>
-</g></svg>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="600">
+<text x="452" y="86" font-size="15" letter-spacing="6" fill="#86dcf5">MAGNEXIS</text>
+<text x="452" y="246" font-size="17" letter-spacing="4" fill="#b9cbe3">VOCAL PITCH CORRECTION</text>
+</g>
+</svg>

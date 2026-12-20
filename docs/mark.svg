@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title">
+<title id="title">Intona</title>
+<defs>
+<linearGradient id="rise" x1="0" y1="1" x2=".65" y2="0">
+  <stop stop-color="#1287ff"/><stop offset=".5" stop-color="#25e5d4"/><stop offset="1" stop-color="#b1fff4"/>
+</linearGradient>
+<linearGradient id="fold" x1="0" y1="0" x2=".45" y2="1">
+  <stop stop-color="#0050b5"/><stop offset=".53" stop-color="#368aff"/><stop offset="1" stop-color="#2933a3"/>
+</linearGradient>
+<linearGradient id="lift" x1=".2" y1="1" x2="1" y2="0">
+  <stop stop-color="#2c70ff"/><stop offset=".56" stop-color="#5bcfff"/><stop offset="1" stop-color="#b6fcff"/>
+</linearGradient>
+<linearGradient id="sun" x1="0" y1="0" x2=".5" y2="1">
+  <stop stop-color="#ffe8ac"/><stop offset="1" stop-color="#ff9d38"/>
+</linearGradient>
+<radialGradient id="tile" cx=".4" cy=".1" r="1"><stop stop-color="#163457"/><stop offset="1" stop-color="#070e1e"/></radialGradient>
+</defs>
+<rect width="240" height="240" rx="56" fill="url(#tile)"/>
+<g transform="translate(19 20)"><path fill="url(#fold)" d="M74 56C88 30 114 35 117 60L127 131Q129 148 141 138L132 154C119 178 92 173 89 148L80 78Q78 60 66 71Z"/>
+<path fill="url(#rise)" d="M8 153C42 143 51 72 78 48C87 40 101 36 111 46C94 43 88 69 77 96C62 134 45 163 8 153Z"/>
+<path fill="url(#lift)" d="M94 162C115 169 121 132 137 105C153 77 170 67 194 73C164 85 159 123 136 155C125 171 105 174 94 162Z"/>
+<circle cx="152" cy="43" r="15" fill="url(#sun)"/></g>
+</svg>
