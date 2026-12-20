@@ -69,7 +69,8 @@ int wmain(int argc, wchar_t **argv) {
         ui->initialize(nullptr) == kResultOk)
   FUnknownPtr<IConnectionPoint> a(fx), b(ui);
   CHECK(a && b && a->connect(b) == kResultOk && b->connect(a) == kResultOk)
-  if (argc == 4) {
+  bool snapshot = argc == 4 && !wcscmp(argv[2], L"--snapshot");
+  if (argc == 4 && !snapshot) {
     // Render 44.1 kHz mono float32 with a stationary offline transport.
     FILE *source = nullptr;
     FILE *out = nullptr;
@@ -156,6 +157,38 @@ int wmain(int argc, wchar_t **argv) {
   HWND child = GetWindow(parent, GW_CHILD);
   CHECK(child)
   SendMessage(child, WM_PAINT, 0, 0);
+  // Ask this plug-in instance to paint into memory. No screen capture.
+  HDC dc = CreateCompatibleDC(nullptr);
+  BITMAPINFO bi{};
+  auto &h = bi.bmiHeader;
+  h.biSize = sizeof(h);
+  h.biWidth = 900;
+  h.biHeight = -536;
+  h.biPlanes = 1;
+  h.biBitCount = 32;
+  void *pixels = nullptr;
+  auto bitmap = CreateDIBSection(dc, &bi, DIB_RGB_COLORS, &pixels, nullptr, 0);
+  CHECK(dc && bitmap && pixels)
+  auto oldBitmap = SelectObject(dc, bitmap);
+  SendMessage(child, WM_PRINTCLIENT, reinterpret_cast<WPARAM>(dc), PRF_CLIENT);
+  GdiFlush();
+  int amber = 0, cyan = 0;
+  for (int y = 0; y < 26; ++y)
+    for (int x = 8; x < 40; ++x) {
+      auto pixel = static_cast<unsigned *>(pixels)[y * 900 + x];
+      if ((pixel >> 16 & 255) > 225 && (pixel & 255) < 190) ++amber;
+      if ((pixel & 255) > 195 && (pixel >> 8 & 255) > 135) ++cyan;
+    }
+  CHECK(amber >= 5 && cyan > 30)
+  if (snapshot) {
+    FILE *image = nullptr;
+    CHECK(!_wfopen_s(&image, argv[3], L"wb") && image)
+    CHECK(fwrite(pixels, 4, 900 * 536, image) == 900 * 536)
+    fclose(image);
+  }
+  SelectObject(dc, oldBitmap);
+  DeleteObject(bitmap);
+  DeleteDC(dc);
   SendMessage(child, WM_LBUTTONDOWN, 0, MAKELPARAM(107, 386));
   CHECK(ui->getParamNormalized(intona::Notes) == 0 &&
         ui->getParamNormalized(intona::Scale) == 1)

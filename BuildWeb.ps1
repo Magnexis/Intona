@@ -6,6 +6,8 @@ $wasm=Join-Path $PSScriptRoot 'core.wasm'
 if($LASTEXITCODE){throw 'WebAssembly compilation failed'}
 $data=[Convert]::ToBase64String([IO.File]::ReadAllBytes($wasm))
 $html=Join-Path $PSScriptRoot 'Intona-Studio.html'
-(Get-Content "$PSScriptRoot\Studio.html" -Raw -Encoding utf8).Replace('WASM_BASE64',$data) | Set-Content $html -Encoding utf8
+$icon=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PSScriptRoot\docs\mark.svg"))
+$license=Get-Content "$PSScriptRoot\LICENSE" -Raw
+(Get-Content "$PSScriptRoot\Studio.html" -Raw -Encoding utf8).Replace('WASM_BASE64',$data).Replace('INTONA_MARK',$icon).Replace('INTONA_LICENSE',$license) | Set-Content $html -Encoding utf8
 node "$PSScriptRoot\WebCheck.cjs" $html
 if($LASTEXITCODE){throw 'Web tests failed'}

@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use Intona in your work, please cite the version you used."
 type: software
+license: MIT
 title: Intona
 authors:
   - name: Magnexis
-version: "0.4.1"
+version: "0.4.2"
 date-released: "2026-12-20"
 repository-code: "https://github.com/Magnexis/Intona"
-url: "https://github.com/Magnexis/Intona/releases/tag/v0.4.1"
+url: "https://github.com/Magnexis/Intona/releases/tag/v0.4.2"
 abstract: >-
   Intona is a monophonic vocal pitch editor with automatic scale-based
   correction, editable pitch curves and harmony voices. It runs as a Windows

@@ -2,6 +2,20 @@
 
 Each version links to its original downloads and installation instructions. Dates use UTC.
 
+## [0.4.2](https://github.com/Magnexis/Intona/releases/tag/v0.4.2) · 20 December 2026
+
+### Intona branding and MIT license
+
+- The Windows desktop app, VST3 and browser editor now share the ribbon logo, custom wordmark and version label. Studio and Web also have updated file controls and a matching tab icon.
+- Windows Studio and the VST3 binary include the new icon and 0.4.2 file metadata.
+- The [MIT license](LICENSE) covers Intona. Each download includes the license, with separate notices for the SDK, WebView2 and sample audio where applicable.
+- Updated the [walkthrough](docs/walkthrough.gif), preset, meter, harmony and graph screenshots. Added [Studio](docs/studio.png) and [native plug-in](docs/vst3.png) captures.
+- Added rendering checks for the toolbar and browser icon. The desktop self-test checks the embedded editor branding alongside playback and WAV generation.
+
+**Upgrading.** Save your work, close the host and follow the [installation instructions](docs/Install.md). This release keeps the 0.4.1 audio engine, 14 presets, VST3 identifiers and graph format.
+
+[Compare 0.4.1 with 0.4.2](https://github.com/Magnexis/Intona/compare/v0.4.1...v0.4.2)
+
 ## [0.4.1](https://github.com/Magnexis/Intona/releases/tag/v0.4.1) · 20 December 2026
 
 ### Vocal presets and pitch meter

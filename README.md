@@ -4,7 +4,7 @@
 
 Tune a solo vocal in real time, then draw corrections only where the performance needs them. Intona runs as a Windows VST3 effect, a standalone Windows editor, or a local browser app. All three use the same C++ pitch engine.
 
-**[Download Intona 0.4.1](https://github.com/Magnexis/Intona/releases/tag/v0.4.1)** · [Setup](docs/Install.md) · [User guide](docs/Guide.md) · [Build from source](docs/Build.md) · [Test results](Vocal-tests.md) · [Release notes](CHANGELOG.md) · [Citation](#cite-intona)
+**[Download Intona 0.4.2](https://github.com/Magnexis/Intona/releases/tag/v0.4.2)** · [Setup](docs/Install.md) · [User guide](docs/Guide.md) · [Build from source](docs/Build.md) · [Test results](Vocal-tests.md) · [Release notes](CHANGELOG.md) · [Citation](#cite-intona) · [MIT license](LICENSE)
 
 ![Studio in Auto Mode showing A4 and a 32-cent downward correction](docs/auto.png)
 
@@ -12,9 +12,9 @@ Tune a solo vocal in real time, then draw corrections only where the performance
 
 | Workflow | Download | Start here |
 | --- | --- | --- |
-| Edit a vocal without a DAW | [Studio · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Studio-0.4.1-win-x64.zip) | Extract the folder and run `Intona.exe`. |
-| Tune a track in a DAW | [VST3 · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-VST3-0.4.1-win-x64.zip) | Copy the entire plug-in bundle, rescan and add a real-time track effect. |
-| Work with a BandLab stem | [Browser editor](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Web-0.4.1.zip) | Open the HTML in Chrome or Edge, process the vocal, then import the WAV back into your project. |
+| Edit a vocal without a DAW | [Studio · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Studio-0.4.2-win-x64.zip) | Extract the folder and run `Intona.exe`. |
+| Tune a track in a DAW | [VST3 · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-VST3-0.4.2-win-x64.zip) | Copy the entire plug-in bundle, rescan and add a real-time track effect. |
+| Work with a BandLab stem | [Browser editor](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Web-0.4.2.zip) | Open the HTML in Chrome or Edge, process the vocal, then import the WAV back into your project. |
 
 No Intona account is required. Audio processing takes place on your device. Windows binaries are unsigned. Studio requires Microsoft Edge WebView2 Runtime.
 
@@ -26,15 +26,28 @@ No Intona account is required. Audio processing takes place on your device. Wind
 
 **BandLab.** Export the solo vocal from the project start, including any silence before the first word. Open it in Studio or the browser, make your edits and import the new WAV at the same start time. Mute the original to avoid doubling. BandLab users work with exported stems.
 
+<details>
+<summary>Compare the VST3 and Studio controls</summary>
+
+**VST3** · The host supplies the transport. This capture shows the plug-in running in the native test host with separate Play and Pause actions. Audacity 4 uses a combined button.
+
+![Intona 0.4.2 VST3 with Play and Pause between Undo and Redo](docs/vst3.png)
+
+**Studio and browser** · File selection, playback, MIDI, graph saving and WAV export sit below the shared editor.
+
+![Intona Studio with Pop Lead and the file controls](docs/studio.png)
+
+</details>
+
 ## Watch a phrase take shape
 
 ![Intona Studio selecting Pop Lead, playing a vocal and drawing a C4 target](docs/walkthrough.gif)
 
-The seven-second clip shows **Pop Lead** in Studio, followed by a manual C4 target. The blue trace follows the singer and the amber line marks the edit.
+The short clip shows **Pop Lead** in Studio, followed by a manual C4 target. The blue trace follows the singer and the amber line marks the edit.
 
 ## Find a sound
 
-Click the preset name in the top strip. Try **Warm Verse** for a softer color, **Pop Lead** for faster correction, **Late Vibrato** for held notes or **Octave Stack** to layer a chorus. [Explore all 14 presets](docs/Presets.md) or [download the audio comparison](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Listening-Example.zip).
+Click the preset name in the top strip. Try **Warm Verse** for a softer color, **Pop Lead** for faster correction, **Late Vibrato** for held notes or **Octave Stack** to layer a chorus. [Explore all 14 presets](docs/Presets.md) or [download the audio comparison](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Listening-Example.zip).
 
 <details>
 <summary>View the preset menu</summary>
@@ -45,7 +58,7 @@ Click the preset name in the top strip. Try **Warm Verse** for a softer color, *
 
 ### Listen before choosing
 
-The [listening ZIP](https://github.com/Magnexis/Intona/releases/download/v0.4.1/Intona-Listening-Example.zip) contains two comparisons. Open `Preset-comparison.wav` to hear the same phrase through all 14 presets in 28 seconds. Each excerpt starts two seconds after the previous one. For a dry reference, `Vocal-comparison.wav` plays the original, default and hard-tuned versions from the earlier 0.3.1 tests.
+The [listening ZIP](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Listening-Example.zip) contains two comparisons. Open `Preset-comparison.wav` to hear the same phrase through all 14 presets in 28 seconds. Each excerpt starts two seconds after the previous one. For a dry reference, `Vocal-comparison.wav` plays the original, default and hard-tuned versions from the earlier 0.3.1 tests.
 
 | Cue | Preset | Listen for |
 | --- | --- | --- |
@@ -124,6 +137,7 @@ The [test notes](Vocal-tests.md) cover speech levels, dropout checks, host behav
 
 | Version | Highlights |
 | --- | --- |
+| [0.4.2](https://github.com/Magnexis/Intona/releases/tag/v0.4.2) | New Intona branding across Studio, VST3 and Web, refreshed walkthrough and MIT license |
 | [0.4.1](https://github.com/Magnexis/Intona/releases/tag/v0.4.1) | Fourteen selectable presets, smoother meter ticks and a timed listening comparison |
 | [0.4.0](https://github.com/Magnexis/Intona/releases/tag/v0.4.0) | Standalone Windows Studio, VST3 playback controls and sustained-note correction |
 
@@ -139,18 +153,18 @@ See the [build and test instructions](docs/Build.md). When [reporting a bug](htt
 
 For a paper, project report or reproducible audio comparison, cite the version you used. The repository includes a machine-readable [CITATION.cff](CITATION.cff).
 
-> Magnexis. (2026). *Intona* (Version 0.4.1) [Computer software]. [GitHub](https://github.com/Magnexis/Intona/releases/tag/v0.4.1).
+> Magnexis. (2026). *Intona* (Version 0.4.2) [Computer software]. [GitHub](https://github.com/Magnexis/Intona/releases/tag/v0.4.2).
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
-@misc{magnexis_intona_041,
+@misc{magnexis_intona_042,
   author       = {{Magnexis}},
   title        = {Intona},
   year         = {2026},
-  howpublished = {Computer software, version 0.4.1},
-  url          = {https://github.com/Magnexis/Intona/releases/tag/v0.4.1}
+  howpublished = {Computer software, version 0.4.2},
+  url          = {https://github.com/Magnexis/Intona/releases/tag/v0.4.2}
 }
 ```
 
@@ -160,4 +174,8 @@ If you use the example vocals, credit the [vocadito dataset](https://zenodo.org/
 
 ---
 
-**Magnexis** · Independent audio software. Third-party terms are included with the [VST3 SDK notice](Steinberg-LICENSE.txt) and the Windows Studio package. The [listening example](Vocal-tests.md) is credited separately.
+## License and credits
+
+Intona is available under the [MIT License](LICENSE). Copyright © 2026 Magnexis.
+
+The [Steinberg SDK notice](Steinberg-LICENSE.txt) accompanies the VST3 package. The Windows app includes the Microsoft WebView2 license and notices. The example vocals remain under their [separate recording license](Vocal-tests.md).

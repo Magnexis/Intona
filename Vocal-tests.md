@@ -1,5 +1,9 @@
 # Intona measurements
 
+## 0.4.2 regression check
+
+The updated WebAssembly build rendered the same two vocals through all 14 presets. Each of the 28 float audio files matched its 0.4.1 counterpart byte for byte. The rebuilt native VST3 also matched four earlier default renders covering two singers, ordinary speech and deliberately overloaded speech. The plug-in editor was rendered by the native test host. The Audacity results below refer to earlier builds.
+
 ## 0.4.1 preset comparison
 
 The release ZIP includes Preset-comparison.wav. It cycles through all 14 presets in the order shown in the preset guide. Each take is the same short vocadito_1 phrase, trimmed and faded, with the same gain and a gap to make each slot two seconds. The graph screenshot and GIF show a pitch trace measured from vocadito_34. Both recordings share the vocadito attribution and license below.

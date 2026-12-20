@@ -1,4 +1,5 @@
 #pragma once
+#include "Brand.h"
 #include <algorithm>
 #include <cmath>
 namespace intona {
@@ -122,6 +123,19 @@ struct Skin {
         pixel = steel(v);
       }
   }
+  template<int Rows, int Cols>
+  void stamp(int left, int top, const unsigned (&art)[Rows][Cols]) {
+    for (int y = 0; y < Rows; ++y)
+      for (int x = 0; x < Cols; ++x) {
+        unsigned &bg = pixels[(top + y) * width + left + x];
+        unsigned rgba = art[y][x], alpha = rgba & 255;
+        auto blend = [&](int shift) {
+          return (((bg >> shift) & 255) * (255 - alpha) +
+                  ((rgba >> (shift + 8)) & 255) * alpha + 127) / 255;
+        };
+        bg = rgb(blend(16), blend(8), blend(0));
+      }
+  }
   void build() {
     if (ready)
       return;
@@ -139,8 +153,12 @@ struct Skin {
           lum = 5;
         if (y == 27 || y == 96 || y == 329)
           lum = 59;
-        pixels[y * width + x] = steel(lum + n);
+        pixels[y * width + x] = y < 26
+            ? rgb(20 - .5*y + n, 39 - .72*y + n, 64 - .96*y + n)
+            : steel(lum + n);
       }
+    stamp(8, 1, ribbon);
+    stamp(412, 4, wordmark);
     for (int x : {104, 252, 648, 797})
       rotary(x, 216, 49);
     rotary(450, 218, 78, true);

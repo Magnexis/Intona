@@ -8,7 +8,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("Intona Studio")]
 [assembly: AssemblyCompany("Magnexis")]
-[assembly: AssemblyVersion("0.4.1.0")]
+[assembly: AssemblyVersion("0.4.2.0")]
 
 sealed class Studio : Form {
     const string Home = "https://intona.invalid/";
@@ -27,9 +27,9 @@ sealed class Studio : Form {
 
     Studio(bool check) {
         test = check;
-        Text = "Intona Studio  /  Magnexis";
+        Text = "Intona Studio 0.4.2  ·  Magnexis";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-        BackColor = Color.FromArgb(16,18,21);
+        BackColor = Color.FromArgb(8,15,27);
         ClientSize = new Size(1024,850);
         MinimumSize = new Size(720,540);
         StartPosition = FormStartPosition.CenterScreen;
@@ -106,7 +106,8 @@ sealed class Studio : Form {
                       const link=document.createElement('a');link.download='Intona-selftest.wav';
                       link.href=URL.createObjectURL(await wav(b));link.click();
                       await new Promise(done=>setTimeout(done,1200));
-                      chrome.webview.postMessage(live.some(x=>x>.3) && isSecureContext && typeof AudioWorkletNode==='function'
+                      const branded=document.title.includes('0.4.2') && document.querySelector('link[rel=icon]').href.startsWith('data:image/svg+xml;base64,');
+                      chrome.webview.postMessage(branded && live.some(x=>x>.3) && isSecureContext && typeof AudioWorkletNode==='function'
                         && out.byteLength===96044 && Math.abs(n-220)<=1 && document.querySelector('canvas')?'pass':'fail')
                     })().catch(()=>chrome.webview.postMessage('fail'))");
                 };

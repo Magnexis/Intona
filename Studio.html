@@ -1,13 +1,19 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Magnexis Intona • Vocal Studio</title>
+<title>Intona Studio 0.4.2 · Magnexis</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,INTONA_MARK">
+<!-- INTONA_LICENSE -->
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101215;color:#eff2f6;font:14px 'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#152944,#080f1b 78%);min-height:100vh;color:#eff2f6;font:14px 'Segoe UI',sans-serif}
 main{width:min(96%,900px);margin:5vh auto;position:relative}
 canvas{box-shadow:0 16px 55px #06070999;display:block;width:100%;touch-action:none}
-footer{padding:18px;background:#202328;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-button,select{background:#393f47;color:white;padding:9px 15px;border:0;border-radius:4px;cursor:pointer}
+footer{padding:18px;background:#101d2e;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button,select{background:#23374c;color:white;padding:9px 15px;border:0;border-radius:4px;cursor:pointer}
 button:hover,button:focus-visible{background:#46698b}button:disabled{opacity:.45;cursor:default}
-#save{margin-left:auto;background:#2568a8}#status{color:#bac6d8;overflow-wrap:anywhere}
+#openFile,#save{font-weight:600}
+#save{margin-left:auto;background:#63dfdd;color:#07182b}
+#save:hover:enabled{background:#9af9f5}
+#time{accent-color:#60cfff}
+button:focus-visible{outline:2px solid #ffbb61}#status{color:#bac6d8;overflow-wrap:anywhere}
 #menu{position:absolute;z-index:1;border:1px solid #63b1ff}p{line-height:1.6;color:#aab3bf}
 </style>
 <main><canvas tabindex="0" width="900" height="536" aria-label="Intona pitch controls. Use left and right to select and up and down to adjust."></canvas>

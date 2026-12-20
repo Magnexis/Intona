@@ -14,6 +14,19 @@ with sync_playwright() as pw:
  page.on('pageerror',lambda err:errors.append(str(err)))
  page.goto(html.as_uri())
  page.set_default_timeout(8000)
+ assert '0.4.2' in page.title()
+ assert page.evaluate("""async () => {
+   const icon = new Image()
+   icon.src = document.querySelector('link[rel=icon]').href
+   await icon.decode()
+   const rgba = document.querySelector('canvas').getContext('2d').getImageData(8,0,32,26).data
+   let amber=0, cyan=0
+   for(let i=0;i<rgba.length;i+=4){
+     if(rgba[i]>225 && rgba[i+2]<190) amber++
+     if(rgba[i+2]>195 && rgba[i+1]>135) cyan++
+   }
+   return amber>=5 && cyan>30
+ }""" )
  page.set_input_files('#file',work/'tone.wav')
  page.wait_for_selector('#play:enabled')
  cv=page.locator('canvas')

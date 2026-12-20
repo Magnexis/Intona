@@ -1,4 +1,4 @@
-# Building Intona 0.4.1
+# Building Intona 0.4.2
 
 Use Visual Studio 2022 C++ Build Tools, CMake 3.25+ and the MIT Steinberg SDK. The SDK license is included. Run in PowerShell.
 
@@ -36,3 +36,9 @@ python BrowserCheck.py Intona-Studio.html scratch
 ```
 
 HostCheck exercises an in-process test host. It does not certify individual DAWs. For an offline render pass the plug-in DLL, 44.1 kHz mono float32 raw input and a new raw destination as the three arguments to HostCheck.exe.
+
+## Branding assets
+
+The native and WebAssembly editors both render the toolbar from the checked-in `Brand.h`. To update the ribbon and lettering after changing `docs/intona.svg`, run `python BuildBrand.py` with Chrome and Python Playwright installed. Rebuild the VST3, then run BuildWeb.ps1 before building Studio. BuildWeb embeds `docs/mark.svg` and the project license in the HTML. The Windows app and VST3 resource use `desktop/Intona.ico`.
+
+HostCheck can render the actual VST3 editor into a 900 × 536 BGRA buffer. Pass the plug-in DLL followed by `--snapshot` and a new output filename. This test uses an in-memory surface.

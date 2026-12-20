@@ -98,13 +98,9 @@ struct Panel : Controls {
         area(id, l, t, w, 21);
     };
     bool mode = graph && graph->active;
-    for (int j = 0; j < 7; j++) {
-      int h = 1 + int(7 * std::abs(std::sin(.7 * j)));
-      box(12 + j * 4, 13 - h, 2, 2 * h, j > 4 ? 0xffab52 : 0x63def5);
-    }
-    text(115, 13, "M A G N E X I S", 12, 0xcdd9e3);
-    text(466, 14, "I N T O N A", 18, 0x090b0f);
-    text(466, 12, "I N T O N A", 18, 0xf0f7ff);
+    text(96, 13, "M A G N E X I S", 11, 0xa4dff4);
+    line(151, 7, 151, 19, 0x35536d);
+    text(174, 13, "0.4.2", 11, 0x9ab8d2);
     int selectedPreset = matchedPreset(p);
     button(PrevPreset, 202, 2, 24, "<");
     button(PresetMenu, 230, 2, 92, "");

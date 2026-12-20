@@ -314,9 +314,9 @@ public:
 };
 BEGIN_FACTORY_DEF("Magnexis", "", "")
 DEF_CLASS2(INLINE_UID_FROM_FUID(fxID), PClassInfo::kManyInstances,
-           kVstAudioEffectClass, "Intona", 0, "Fx|Pitch Shift", "0.4.1",
+           kVstAudioEffectClass, "Intona", 0, "Fx|Pitch Shift", "0.4.2",
            kVstVersionString, Fx::make)
 DEF_CLASS2(INLINE_UID_FROM_FUID(uiID), PClassInfo::kManyInstances,
-           kVstComponentControllerClass, "Intona Controller", 0, "", "0.4.1",
+           kVstComponentControllerClass, "Intona Controller", 0, "", "0.4.2",
            kVstVersionString, UI::make)
 END_FACTORY

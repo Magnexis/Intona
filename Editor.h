@@ -174,9 +174,9 @@ class Editor final : public CPluginView {
       owner->beginEdit(id);
     }
   }
-  void paint() {
-    PAINTSTRUCT ps;
-    auto dest = BeginPaint(hwnd, &ps);
+  void paint(HDC target = nullptr) {
+    PAINTSTRUCT ps{};
+    auto dest = target ? target : BeginPaint(hwnd, &ps);
     auto dc = CreateCompatibleDC(dest);
     auto bmp = CreateCompatibleBitmap(dest, W, H);
     auto prev = SelectObject(dc, bmp);
@@ -255,13 +255,16 @@ class Editor final : public CPluginView {
     for (auto font : fonts)
       if (font)
         DeleteObject(font);
-    EndPaint(hwnd, &ps);
+    if (!target) EndPaint(hwnd, &ps);
   }
   static LRESULT CALLBACK proc(HWND h, UINT msg, WPARAM w, LPARAM l, UINT_PTR,
                                DWORD_PTR ptr) {
     auto &e = *reinterpret_cast<Editor *>(ptr);
     int y = short(HIWORD(l));
     switch (msg) {
+    case WM_PRINTCLIENT:
+      if (w) e.paint(reinterpret_cast<HDC>(w));
+      return 0;
     case WM_PAINT:
       e.paint();
       return 0;
