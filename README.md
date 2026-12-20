@@ -4,7 +4,7 @@
 
 Tune a solo voice automatically to a key and scale, then draw the notes you want to change. Intona is an open-source **VST3 plugin for Windows**, a **standalone vocal editor** and an **offline browser app**. All three use the same C++ pitch engine and process audio on your device.
 
-[Watch the walkthrough](#watch-a-phrase-take-shape) · [Hear the presets](#listen-before-choosing) · [Tune your first phrase](#tune-a-phrase) · [Troubleshooting](docs/Install.md#first-checks) · [Latest release](https://github.com/Magnexis/Intona/releases/latest)
+[Visit Intona](https://magnexis.github.io/Intona/) · **[Try Studio in your browser](https://magnexis.github.io/Intona/studio.html)** · [Watch the walkthrough](#watch-a-phrase-take-shape) · [Hear the presets](#listen-before-choosing) · [Tune your first phrase](#tune-a-phrase) · [Troubleshooting](docs/Install.md#first-checks) · [Latest release](https://github.com/Magnexis/Intona/releases/latest)
 
 ## Download Intona 0.4.2
 

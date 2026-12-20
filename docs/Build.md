@@ -42,3 +42,11 @@ HostCheck exercises an in-process test host. It does not certify individual DAWs
 The native and WebAssembly editors both render the toolbar from the checked-in `Brand.h`. To update the ribbon and lettering after changing `docs/intona.svg`, run `python BuildBrand.py` with Chrome and Python Playwright installed. Rebuild the VST3, then run BuildWeb.ps1 before building Studio. BuildWeb embeds `docs/mark.svg` and the project license in the HTML. The Windows app and VST3 resource use `desktop/Intona.ico`.
 
 HostCheck can render the actual VST3 editor into a 900 × 536 BGRA buffer. Pass the plug-in DLL followed by `--snapshot` and a new output filename. This test uses an in-memory surface.
+
+## GitHub Pages
+
+GitHub publishes the static site from `main` under `/docs`. Keep `.nojekyll` alongside the site. From the repository root, run `python -m http.server 8765 --bind 127.0.0.1 --directory docs` and visit http://127.0.0.1:8765/. Check the audio switcher, seek position, browser editor and download links before publishing.
+
+For each release, copy the verified Intona-Studio.html from the Web ZIP to `docs/studio.html` unchanged. Update the version, structured data and release URLs in `docs/index.html`. The [sitemap](https://magnexis.github.io/Intona/sitemap.xml) uses case-sensitive project URLs. No separate site build or analytics service is required.
+
+The site samples use 0.35–6.50 seconds of [vocadito_1](../Vocal-tests.md) at 44.1 kHz. Use the original for dry.mp3 and latency-compensated Pop Lead and Hard tune renders for pop.mp3 and hard.mp3. Apply the same 25 ms fade in and 70 ms fade out before encoding mono MP3 at 160 kbps. Retain the recording credits in the footer.
