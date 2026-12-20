@@ -15,6 +15,9 @@ abstract: >-
   VST3 effect, a standalone Windows application and a local browser editor.
 keywords:
   - pitch correction
+  - vocal tuning
+  - pitch detection
+  - pitch shifting
   - vocal processing
   - audio signal processing
   - VST3

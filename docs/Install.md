@@ -2,6 +2,8 @@
 
 Download the package for your workflow from [GitHub Releases](https://github.com/Magnexis/Intona/releases/tag/v0.4.2). The GitHub source archives contain code. Choose a named ZIP below for ready-to-run software. Extract all files before starting. These are unsigned Windows builds. To check a file, run `Get-FileHash .\Intona-Studio-0.4.2-win-x64.zip -Algorithm SHA256` and compare it with SHA256SUMS.txt.
 
+[Windows Studio](#windows-desktop) · [VST3 installation](#windows-vst3) · [Audacity 4](#audacity-4) · [FL Studio](#fl-studio-and-other-hosts) · [Browser and BandLab](#browser-and-bandlab) · [Troubleshooting](#first-checks)
+
 ## Updating from 0.4.1
 
 Save your DAW project and any Studio graphs before updating. Close the app and host, then replace only the package you use. Keep one VST3 installation. Open the new HTML file for the browser version. Look for **0.4.2** next to **Magnexis** in the top left. The pitch engine, preset settings and graph file format are unchanged.
@@ -49,3 +51,15 @@ Studio and browser files are limited to 200 MB, 10 minutes and one or two channe
 - Start with moderate monitoring volume. Keep the original vocal. Processed sample peaks are limited to 0.94. Bypass and zero Mix preserve the dry level.
 - If the meter is blank, start playback on the vocal track, release Hold and check input type. Stereo detection uses the left channel.
 - If notes jump, check key, scale, note exclusions and background bleed. Try Wide input and Tracking at 50%. Draw a target for an ambiguous phrase.
+
+### Why is there no Intona.exe in my download?
+
+The **Source code** archives contain the project files. For the standalone app, choose the **Studio** ZIP under Assets, extract everything and open the Intona-Studio folder. The **Web** ZIP opens in a browser. The **VST3** ZIP needs a plugin host.
+
+### Why does my DAW not list Intona?
+
+Check that the scan folder contains `Intona.vst3` with its `Contents` directory intact. Point the host at the parent folder and rescan. Look for **Magnexis** in the effects list. Intona processes an audio track, so it belongs in an effect slot.
+
+### Why does the exported vocal sound doubled?
+
+Solo the new WAV. If it sounds right alone, mute the original track and align the new file with the original start time. If you still hear extra voices, switch off Harmony Player and compare again.

@@ -1,30 +1,32 @@
 ![Magnexis Intona — vocal pitch correction](docs/intona.svg)
 
-# Intona
+# Intona · Free vocal pitch correction
 
-Tune a solo vocal in real time, then draw corrections only where the performance needs them. Intona runs as a Windows VST3 effect, a standalone Windows editor, or a local browser app. All three use the same C++ pitch engine.
+Tune a solo voice automatically to a key and scale, then draw the notes you want to change. Intona is an open-source **VST3 plugin for Windows**, a **standalone vocal editor** and an **offline browser app**. All three use the same C++ pitch engine and process audio on your device.
 
-**[Download Intona 0.4.2](https://github.com/Magnexis/Intona/releases/tag/v0.4.2)** · [Setup](docs/Install.md) · [User guide](docs/Guide.md) · [Build from source](docs/Build.md) · [Test results](Vocal-tests.md) · [Release notes](CHANGELOG.md) · [Citation](#cite-intona) · [MIT license](LICENSE)
+[Watch the walkthrough](#watch-a-phrase-take-shape) · [Hear the presets](#listen-before-choosing) · [Tune your first phrase](#tune-a-phrase) · [Troubleshooting](docs/Install.md#first-checks) · [Latest release](https://github.com/Magnexis/Intona/releases/latest)
+
+## Download Intona 0.4.2
+
+| Download | Best for | First step |
+| --- | --- | --- |
+| [Studio for Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Studio-0.4.2-win-x64.zip) | Editing a WAV without a DAW | [Extract the folder](docs/Install.md#windows-desktop) and run `Intona.exe`. |
+| [VST3 for Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-VST3-0.4.2-win-x64.zip) | Real-time tuning in a DAW | [Install the complete bundle](docs/Install.md#windows-vst3) and rescan your plugins. |
+| [Web for Chrome or Edge](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Web-0.4.2.zip) | Editing locally in a browser | [Extract and open](docs/Install.md#browser-and-bandlab) `Intona-Studio.html`. |
+
+No account is required. Windows builds are unsigned. Studio requires .NET Framework 4.8 and WebView2. [Check your download](https://github.com/Magnexis/Intona/releases/download/v0.4.2/SHA256SUMS.txt) · [MIT license](LICENSE)
 
 ![Studio in Auto Mode showing A4 and a 32-cent downward correction](docs/auto.png)
 
-## Choose a version
-
-| Workflow | Download | Start here |
-| --- | --- | --- |
-| Edit a vocal without a DAW | [Studio · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Studio-0.4.2-win-x64.zip) | Extract the folder and run `Intona.exe`. |
-| Tune a track in a DAW | [VST3 · Windows x64](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-VST3-0.4.2-win-x64.zip) | Copy the entire plug-in bundle, rescan and add a real-time track effect. |
-| Work with a BandLab stem | [Browser editor](https://github.com/Magnexis/Intona/releases/download/v0.4.2/Intona-Web-0.4.2.zip) | Open the HTML in Chrome or Edge, process the vocal, then import the WAV back into your project. |
-
-No Intona account is required. Audio processing takes place on your device. Windows binaries are unsigned. Studio requires Microsoft Edge WebView2 Runtime.
-
-### First session in your editor
+## Set up your editor
 
 **Windows Studio.** Extract the entire Studio archive and keep the DLLs beside `Intona.exe`. Choose **Open vocal** and wait for the pitch analysis to finish. Use **Play** to audition changes, **Save graph** to keep editable settings, and **Export WAV** to render a new take.
 
-**Audacity 4.** Open the track’s **Effects** panel and choose **Add effect → VST3 → Magnexis → Intona**. The real-time insert lets you pause and resume the project from the Intona toolbar. The separate Effect menu opens a dialog with a shorter Preview workflow. If Intona is missing, check the [plug-in scan paths](docs/Install.md#windows-vst3).
+**[Audacity 4](docs/Install.md#audacity-4).** Open the track’s **Effects** panel and choose **Add effect → VST3 → Magnexis → Intona**. The real-time insert lets you pause and resume the project from the Intona toolbar. The separate Effect menu opens a dialog with a shorter Preview workflow. If Intona is missing, check the [plug-in scan paths](docs/Install.md#windows-vst3).
 
-**BandLab.** Export the solo vocal from the project start, including any silence before the first word. Open it in Studio or the browser, make your edits and import the new WAV at the same start time. Mute the original to avoid doubling. BandLab users work with exported stems.
+**[FL Studio](docs/Install.md#fl-studio-and-other-hosts).** After installing the VST3, scan for plugins and select Intona in a Mixer effect slot on the vocal track. This workflow still needs testing in FL Studio.
+
+**[BandLab](docs/Install.md#browser-and-bandlab).** Export the solo vocal from the project start, including any silence before the first word. Open it in Studio or the browser, make your edits and import the new WAV at the same start time. Mute the original to avoid doubling. BandLab users work with exported stems.
 
 <details>
 <summary>Compare the VST3 and Studio controls</summary>
@@ -142,6 +144,16 @@ The [test notes](Vocal-tests.md) cover speech levels, dropout checks, host behav
 | [0.4.0](https://github.com/Magnexis/Intona/releases/tag/v0.4.0) | Standalone Windows Studio, VST3 playback controls and sustained-note correction |
 
 Read the [changelog](CHANGELOG.md) for upgrade guidance and the differences between versions. To verify a download, compare its SHA-256 hash with the entry in `SHA256SUMS.txt` from the same release.
+
+## Documentation
+
+| I want to… | Where to start |
+| --- | --- |
+| Get a natural sound or a hard snap | [Preset guide](docs/Presets.md) · [Control reference](docs/Guide.md#controls) |
+| Correct a single note | [Graph Mode](docs/Guide.md#graph-mode) · [Save and reopen an edit](#save-and-reopen-a-session) |
+| Understand the live display | [Pitch meter](docs/Guide.md#reading-the-meter) · [Vocal test results](Vocal-tests.md) |
+| Upgrade or verify a build | [Installation](docs/Install.md) · [Changelog](CHANGELOG.md) · [Source build](docs/Build.md) |
+| Reference Intona in research | [Citation and BibTeX](#cite-intona) · [Recording credits](Vocal-tests.md) |
 
 ## Development
 
