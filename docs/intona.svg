@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" role="img" aria-labelledby="title">
+<title id="title">Intona by Magnexis · Vocal pitch correction</title>
+<rect width="1200" height="236" rx="16" fill="#101b27"/>
+<g stroke-linecap="round" stroke-width="10">
+<path stroke="#56dcde" d="M65 111v14m15-27v40m15-53v66"/>
+<path stroke="#fff" d="M110 72v92"/>
+<path stroke="#64afff" d="M125 91v54m15-44v34m15-24v14"/>
+<circle fill="#ffbb61" cx="110" cy="52" r="5"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="208" y="67" fill="#82d6ed" font-size="17" letter-spacing="6">MAGNEXIS</text>
+<text x="202" y="145" fill="#f6fbff" font-size="81" font-weight="600" letter-spacing="10">INTONA</text>
+<text x="208" y="187" fill="#bdcdda" font-size="23">Vocal pitch correction</text>
+</g>
+<g fill="none" stroke-linecap="round">
+<path stroke="#26394c" d="M650 51h502M650 95h502M650 139h502M650 183h502"/>
+<path stroke="#65b8ff" stroke-width="4" d="M650 175q17-52 39-33t32 0t31 0t29-1c27 8 28-77 57-50s35-14 57 1s31-11 49-3s23-43 49-35s32-18 55 0s24-4 43-1s40 10 61-19"/>
+<path stroke="#ffbb61" stroke-width="6" d="M678 139h104M824 95h115M988 51h133"/>
+</g></svg>

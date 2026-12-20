@@ -1,0 +1,14 @@
+/build/
+/sdk/
+/core.wasm
+/Intona-Studio.html
+/scratch/
+.vs/
+__pycache__/
+*.user
+*.pdb
+*.obj
+*.wav
+*.raw
+*.zip
+.env*

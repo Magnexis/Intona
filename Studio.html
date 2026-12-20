@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnexis Intona • Vocal Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101215;color:#eff2f6;font:14px 'Segoe UI',sans-serif}
+main{width:min(96%,900px);margin:5vh auto;position:relative}
+canvas{box-shadow:0 16px 55px #06070999;display:block;width:100%;touch-action:none}
+footer{padding:18px;background:#202328;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+button,select{background:#393f47;color:white;padding:9px 15px;border:0;border-radius:4px;cursor:pointer}
+button:hover,button:focus-visible{background:#46698b}button:disabled{opacity:.45;cursor:default}
+#save{margin-left:auto;background:#2568a8}#status{color:#bac6d8;overflow-wrap:anywhere}
+#menu{position:absolute;z-index:1;border:1px solid #63b1ff}p{line-height:1.6;color:#aab3bf}
+</style>
+<main><canvas tabindex="0" width="900" height="536" aria-label="Intona pitch controls. Use left and right to select and up and down to adjust."></canvas>
+<select hidden id="menu" aria-label="Choose setting"></select>
+<footer><input hidden type="file" id="file" accept="audio/*"><button id="openFile">Open vocal</button><button disabled id="play">Play</button><button id="reset">Reset</button><button disabled id="save">Export WAV</button><input id="time" type="range" aria-label="Playback position" style="width:100%" min="0" max="0" step=".01" value="0" disabled>
+<button id="midi">Connect MIDI</button><button id="store">Save graph</button><button id="restore">Load graph</button><input hidden type="file" id="project" accept=".json">
+</footer>
+<p id="status" role="status">Loading local processor…</p>
+<p>Open a vocal, try Learn and Auto Key, or switch to Graph Mode and draw over the blue pitch trace. Save the graph before opening another file. To restore, open the original vocal first, then load the graph. Drag dials up or down, hold Shift for precision, or click a key to change the scale. For BandLab, export the corrected WAV and import it at the original start time.</p>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),cv=$('canvas'),ctx=cv.getContext('2d'),info=$('#status'),file=$('#file'),play=$('#play'),save=$('#save'),menu=$('#menu');
+const bytes=Uint8Array.from(atob('WASM_BASE64'),c=>c.charCodeAt(0));
+const mod=new WebAssembly.Module(bytes);
+function core(rate){
+const e=new WebAssembly.Instance(mod).exports,delay=e.init(rate);
+if(!delay)throw Error("Unsupported sample rate");
+return {e,delay,p:new Float64Array(e.memory.buffer,e.params(),100),audio:new Float32Array(e.memory.buffer,e.samples(),256)};
+}
+const {e,p}=core(48000),initial=p.slice(),words=new Int32Array(e.memory.buffer,e.ops(),6500*16),raw=new Uint8Array(words.buffer,words.byteOffset,words.byteLength);
+const curve=new Uint16Array(e.memory.buffer,e.curve(),60000),trace=new Uint16Array(e.memory.buffer,e.contour(),60000);
+const time=$('#time');
+function graphData(){return {mode:e.mode(),curve:curve.slice()}}
+function graphChanged(){paint();node?.port.postMessage(graphData())}
+function point(ev){const r=cv.getBoundingClientRect();return [Math.floor((ev.clientX-r.left)*900/r.width),Math.floor((ev.clientY-r.top)*536/r.height)]}
+function command(id,ev,move=false){
+e.command(id,...point(ev),move?1:0);
+if(id>=316||id<300||(!e.mode()&&(id===305||id===306)))changed();
+else if(move)paint();else graphChanged();
+}
+const notes='C C# D D# E F F# G G# A A# B'.split(' '),options=[notes,['Chromatic','Major','Minor','Harm. minor','Major pent.','Minor pent.','Custom'],['Wide','Low male','Alto / Tenor','Soprano']];
+const labels=['Key','Scale','Voice','Reference','Mix','Retune speed','Flex','Correction','Humanize','Formant','Bypass',...notes,'','','Tracking','Transpose','Natural Vibrato','Harmony Player','Harmony mix','Voice A','Voice B','Classic','Ignore Vibrato','Formant enabled','Depth','Rate','Delay','Latch','MIDI to Notes'],max=[11,6,3,40,100,400,100,100,100,8,...Array(15).fill(1),100,24,200,1,100,24,24,1,1,1,100,8,1000,1,1];
+const params=()=>{const a=p.slice();a[23]=0;a[24]=.5;return a};
+let ac,buffer,node,src,drag,focus=0,loaded='',ready=false;
+try{let a=JSON.parse(localStorage.getItem('intona.v1'));if(Array.isArray(a)&&[23,100].includes(a.length)&&a.every(v=>Number.isFinite(v)&&v>=0&&v<=1))p.set(a)}catch{}
+const face=document.createElement('canvas');face.width=900;face.height=608;
+const faceCtx=face.getContext('2d'),pixels=faceCtx.createImageData(900,608),rgb=new Uint32Array(e.memory.buffer,e.plate(),900*608);
+for(let i=0;i<rgb.length;i++){let v=rgb[i];pixels.data[i*4]=v>>16;pixels.data[i*4+1]=(v>>8)&255;pixels.data[i*4+2]=v&255;pixels.data[i*4+3]=255}
+faceCtx.putImageData(pixels,0,0);
+function paint(){
+let count=e.draw(-1,-1);
+ctx.textAlign='center';ctx.textBaseline='middle';
+for(let i=0;i<count*16;i+=16){
+const k=words[i],x=words[i+1],y=words[i+2],a=words[i+3],b=words[i+4];
+ctx.fillStyle=ctx.strokeStyle='#'+words[i+5].toString(16).padStart(6,'0');
+if(k===5)ctx.drawImage(face,0,0);if(k===6)ctx.drawImage(face,0,536,72,72,x,y,72,72);
+if(k===4){const g=ctx.createLinearGradient(0,y,0,y+b);g.addColorStop(0,ctx.fillStyle);const j=i*4+24;g.addColorStop(1,'rgb('+raw[j]+','+raw[j+1]+','+raw[j+2]+')');ctx.fillStyle=g;ctx.fillRect(x,y,a,b)}
+if(k===0)ctx.fillRect(x,y,a,b);
+if(k===1){ctx.beginPath();ctx.arc(x,y,a,0,Math.PI*2);ctx.fill()}
+if(k===2){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+if(k===3){let s='';for(let j=i*4+24;raw[j];j++)s+=String.fromCharCode(raw[j]);ctx.font=a+'px "Segoe UI",sans-serif';ctx.fillText(s,x,y)}
+}}
+function changed(){
+paint();node?.port.postMessage(params());
+try{localStorage.setItem('intona.v1',JSON.stringify(Array.from(params())))}catch{info.textContent='Session only. Browser storage unavailable.'}
+}
+function hit(ev){let r=cv.getBoundingClientRect();e.draw((ev.clientX-r.left)*900/r.width,(ev.clientY-r.top)*536/r.height);return e.hit()}
+cv.onpointerdown=ev=>{
+cv.focus();menu.hidden=true;let id=hit(ev);if(id<0)return;
+if(id>=300||e.paramKind(id)===1){if(id===315){cv.setPointerCapture(ev.pointerId);drag={graph:true}}command(id,ev);return}
+focus=id;
+if(id<3){
+menu.replaceChildren(...options[id].map(t=>new Option(t,t)));
+menu.selectedIndex=Math.round(p[id]*max[id]);menu.style.left=ev.offsetX+'px';menu.style.top=ev.offsetY+'px';menu.hidden=false;menu.focus();
+menu.onchange=()=>{e.remember();p[id]=menu.selectedIndex/max[id];menu.hidden=true;changed()};
+}
+else{e.remember();cv.setPointerCapture(ev.pointerId);drag={id,start:ev.clientY,v:p[id]}}};
+menu.onblur=()=>menu.hidden=true;
+cv.onlostpointercapture=()=>{if(drag?.graph)graphChanged();drag=null};
+const clamp=v=>Math.min(1,Math.max(0,v));
+cv.onpointermove=ev=>{if(drag?.graph){command(315,ev,true);return}if(drag){p[drag.id]=clamp(drag.v+(drag.start-ev.clientY)/(ev.shiftKey?1500:180));if(e.paramKind(drag.id)===2)p[drag.id]=Math.round(p[drag.id]*max[drag.id])/max[drag.id];changed()}
+else{let id=hit(ev);cv.style.cursor=id===315?'crosshair':id<0?'default':id<3||id>=300||e.paramKind(id)===1?'pointer':'ns-resize'}};
+cv.onkeydown=ev=>{
+if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(ev.key))return;ev.preventDefault();
+if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){do{focus=(focus+(ev.key==='ArrowLeft'?39:1))%40}while(!e.paramKind(focus))}
+else if(e.paramKind(focus)===1)e.flip(focus);else p[focus]=clamp(p[focus]+(ev.key==='ArrowUp'?1:-1)/max[focus]);
+changed();info.textContent=labels[focus]+'  '+(focus<3?options[focus][Math.round(p[focus]*max[focus])]:Math.round(p[focus]*(max[focus]||1))+(focus===3?420:focus===9?-4:focus===27?-100:focus===36?2:[26,30,31].includes(focus)?-12:0))};
+let access=null;
+const held=new Set();
+function note(n,on){
+ if(on)held.add(n);else held.delete(n);
+ e.midiNote(n,+on);node?.port.postMessage({note:[n,+on]});
+ if(e.learning())info.textContent='Received '+notes[n%12]+' • Click Apply MIDI to use captured notes.';
+}
+function wire(){
+ for(const source of access.inputs.values())source.onmidimessage=({data:[status,n,v]})=>{
+ const msg=status&240;if(msg===144||msg===128)note(n,msg===144&&v>0)};
+ info.textContent=access.inputs.size+' MIDI input(s) connected. Enable MIDI to Notes or Learn MIDI.';
+}
+$('#midi').onclick=async()=>{
+ if(access){for(const source of access.inputs.values())source.onmidimessage=null;access.onstatechange=null;access=null;for(const n of held)note(n,false);$('#midi').textContent='Connect MIDI';info.textContent='MIDI disconnected';return}
+ try{if(!navigator.requestMIDIAccess)throw Error('Web MIDI unavailable');access=await navigator.requestMIDIAccess({sysex:false});access.onstatechange=wire;wire();$('#midi').textContent='Disconnect MIDI'}
+ catch(err){info.textContent=err.message+' • Use Z S X D C V G B H N J M for keyboard notes.'}
+};
+function piano(ev){
+ const k='zsxdcvgbhnjm'.indexOf(ev.key.toLowerCase());
+ if(k<0||ev.repeat||ev.ctrlKey||ev.altKey||ev.metaKey)return;
+ if(ev.type==='keyup'||p[39]>=.5||e.learning())note(k+60,ev.type==='keydown');
+}
+window.addEventListener('keydown',piano);window.addEventListener('keyup',piano);
+window.addEventListener('blur',()=>{for(const n of held)note(n,false)});
+$('#store').onclick=()=>{
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:3,settings:Array.from(params()),mode:e.mode(),curve:Array.from(curve)})],{type:'application/json'}));a.download='Intona-graph.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+$('#restore').onclick=()=>$('#project').click();
+$('#project').onchange=async ev=>{
+const f=ev.target.files[0];if(!f)return;ev.target.value='';
+try{
+if(f.size>500000)throw Error('File too large');
+const v=JSON.parse(await f.text());
+if(![2,3].includes(v.version)||![0,1].includes(v.mode)||!Array.isArray(v.settings)||v.settings.length!==(v.version===2?23:100)||!v.settings.every(n=>Number.isFinite(n)&&n>=0&&n<=1)||!Array.isArray(v.curve)||v.curve.length!==60000||!v.curve.every(n=>Number.isInteger(n)&&n>=0&&n<=12700))throw Error('Invalid graph');
+stop();curve.set(v.curve);p.set(initial);p.set(v.settings);p[23]=0;p[24]=.5;e.resetHistory();e.enable(v.mode);changed();info.textContent='Restored graph and settings. '+loaded;
+}catch(err){info.textContent='Cannot load graph. '+err.message}};
+time.oninput=()=>{stop();e.head(Math.floor(time.value*100));paint()};
+$('#reset').onclick=()=>{e.remember();p.set(initial);changed()};
+function stop(){
+if(src){src.onended=null;src.stop();src.disconnect();src=null}
+if(node){node.disconnect();node.port.close();node=null}
+play.textContent='Play';p[23]=0;p[24]=.5;paint()}
+$('#openFile').onclick=()=>file.click();
+file.onchange=async()=>{
+const f=file.files[0];if(!f||$('#openFile').disabled)return;stop();file.value='';play.disabled=save.disabled=$('#openFile').disabled=true;
+try{
+if(f.size>200000000)throw Error('Choose a file under 200 MB.');
+ac??=new AudioContext();await ac.resume();
+info.textContent='Decoding…';const b=await ac.decodeAudioData(await f.arrayBuffer());
+if(b.numberOfChannels>2||b.duration>600)throw Error('Choose mono or stereo audio up to 10 minutes.');
+curve.fill(0);e.resetHistory();e.head(0);time.value=0;time.max=b.duration;time.disabled=false;
+const analysis=core(b.sampleRate),left=b.getChannelData(0);
+analysis.p.set(p);
+for(let i=0;i<b.length+analysis.delay;i+=128){
+if(i%262144===0){info.textContent='Analyzing pitch '+Math.floor(i*100/b.length)+'%';await new Promise(resolve=>setTimeout(resolve,0))}
+analysis.audio.fill(0);analysis.audio.set(left.subarray(i,i+128));analysis.e.render(1)}
+trace.set(new Uint16Array(analysis.e.memory.buffer,analysis.e.contour(),60000));paint();
+buffer=b;loaded=f.name+' • '+b.duration.toFixed(1)+' s • '+b.sampleRate+' Hz';info.textContent=loaded;play.disabled=save.disabled=false;
+}catch(err){info.textContent='Could not open audio. '+err.message+(buffer?' • Still loaded: '+loaded:'')}
+finally{$('#openFile').disabled=false;play.disabled=save.disabled=!buffer}};
+const processor=`
+class Intona extends AudioWorkletProcessor{
+constructor(o){super();this.e=new WebAssembly.Instance(o.processorOptions.mod).exports;
+this.e.init(sampleRate);this.p=new Float64Array(this.e.memory.buffer,this.e.params(),100);this.a=new Float32Array(this.e.memory.buffer,this.e.samples(),256);
+this.curve=new Uint16Array(this.e.memory.buffer,this.e.curve(),60000);
+this.p.set(o.processorOptions.p);this.pos=o.processorOptions.offset||0;this.e.seek(this.pos);
+const update=v=>{if(v.note){this.e.midiNote(...v.note);return}if(v.curve){this.curve.set(v.curve);this.e.enable(v.mode)}else this.p.set(v)};
+if(o.processorOptions.curve)update(o.processorOptions);
+this.port.onmessage=m=>update(m.data);this.frame=0}
+process([input],[output]){
+for(let c=0;c<output.length;c++){if(input[c])this.a.set(input[c],128*c);else this.a.fill(0,128*c,128*c+128)}
+this.e.render(output.length);
+for(let c=0;c<output.length;c++)for(let j=0;j<128;j++)output[c][j]=this.a[c*128+j];
+this.pos+=128;if(++this.frame%12===0)this.port.postMessage([this.p[23],this.p[24],this.pos/sampleRate]);
+return input.length>0}}
+registerProcessor('intona',Intona)`;
+play.onclick=async()=>{
+if(src){stop();return}
+try{
+await ac.resume();
+if(!ready){
+await ac.audioWorklet.addModule('data:text/javascript;charset=utf-8,'+encodeURIComponent(processor));ready=true}
+node=new AudioWorkletNode(ac,'intona',{outputChannelCount:[buffer.numberOfChannels],processorOptions:{mod,p,...graphData(),offset:Math.round(time.value*ac.sampleRate)}});
+for(const n of held)node.port.postMessage({note:[n,1]});node.port.onmessage=m=>{p[23]=m.data[0];p[24]=m.data[1];time.value=m.data[2];e.head(Math.floor(m.data[2]*100));paint()};
+node.onprocessorerror=()=>{stop();info.textContent='AudioWorklet failed. Try exporting instead.'};
+src=ac.createBufferSource();src.buffer=buffer;src.connect(node).connect(ac.destination);
+const active=src;src.onended=()=>setTimeout(()=>{if(active===src){stop();time.value=0;e.head(0);paint()}},35);src.start(0,Number(time.value));play.textContent='Stop';info.textContent=loaded;
+}catch(err){stop();info.textContent='Preview unavailable. Try Chrome or Edge on localhost. Export still works. '+err.message}};
+async function wav(b){
+const n=b.length,c=b.numberOfChannels,r=b.sampleRate,size=n*c*2;
+const {e:fx,delay,p:settings,audio}=core(r);settings.set(params());new Uint16Array(fx.memory.buffer,fx.curve(),60000).set(curve);fx.enable(e.mode());
+const channels=Array.from({length:c},(_,i)=>b.getChannelData(i));
+const out=new DataView(new ArrayBuffer(size+44));
+function ascii(i,t){for(let j=0;j<t.length;j++)out.setUint8(i+j,t.charCodeAt(j))}
+ascii(0,'RIFF');ascii(8,'WAVEfmt ');ascii(36,'data');
+for(const [i,v] of [[4,size+36],[16,16],[24,r],[28,2*c*r],[40,size]])out.setUint32(i,v,true);
+for(const [i,v] of [[20,1],[22,c],[32,2*c],[34,16]])out.setUint16(i,v,true);
+for(let i=0;i<n+delay;i+=128){
+if(i%131072===0){info.textContent='Rendering '+Math.floor(i*100/n)+'%';await new Promise(resolve=>setTimeout(resolve,0))}
+audio.fill(0);for(let k=0;k<c;k++)audio.set(channels[k].subarray(i,i+128),128*k);
+fx.render(c);
+for(let j=0;j<128;j++){const t=i+j-delay;if(t<0||t>=n)continue;
+for(let k=0;k<c;k++)out.setInt16(44+2*(t*c+k),Math.max(-32768,Math.min(32767,Math.round(audio[k*128+j]*32768))),true)}
+}
+return new Blob([out],{type:'audio/wav'})}
+save.onclick=async()=>{
+stop();save.disabled=play.disabled=$('#openFile').disabled=true;
+try{const a=document.createElement('a');a.href=URL.createObjectURL(await wav(buffer));a.download='Intona-vocal.wav';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);info.textContent='WAV ready • '+loaded}
+catch(err){info.textContent='Export failed. '+err.message}
+finally{save.disabled=play.disabled=$('#openFile').disabled=false}};
+paint();info.textContent='Ready • Audio stays on this device.';
+</script></html>
